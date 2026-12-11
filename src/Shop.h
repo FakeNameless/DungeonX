@@ -10,8 +10,7 @@ public:
 
 	ShopItems(Item item1, Item item2, Item item3, Item item4, Item item5, Item item6);
 
-	// Just gonna assume the index is in range because I don't know how execptions work yet
-	const Item& getItem(int index) const {
+	constexpr const Item& item(int index) const {
 
 		switch (index) {
 
@@ -25,7 +24,7 @@ public:
 		}
 	}
 
-	Item::Type getItemType(int index) const {
+	constexpr Item::Type itemType(int index) const {
 
 		switch (index) {
 
@@ -39,7 +38,7 @@ public:
 		}
 	}
 
-	Item::Rarity getItemRarity(int index) const {
+	constexpr Item::Rarity itemRarity(int index) const {
 
 		switch (index) {
 
@@ -53,7 +52,7 @@ public:
 		}
 	}
 
-	Item::Attribute getItemAtttribute(int index) const {
+	constexpr Item::Attribute itemAttribute(int index) const {
 
 		switch (index) {
 
@@ -67,20 +66,7 @@ public:
 		}
 	}
 
-	void setItem(int index, const Item& item) {
-
-		switch (index) {
-
-		case 1: m_item1 = item; break;
-		case 2: m_item2 = item; break;
-		case 3: m_item3 = item; break;
-		case 4: m_item4 = item; break;
-		case 5: m_item5 = item; break;
-		case 6: m_item6 = item; break;
-		}
-	}
-
-	bool getItemSoldState(int index) const {
+	constexpr bool itemSoldState(int index) const {
 
 		switch (index) {
 
@@ -94,7 +80,20 @@ public:
 		}
 	}
 
-	void setItemSoldState(int index, bool state) {
+	constexpr void setItem(int index, const Item& item) {
+
+		switch (index) {
+
+		case 1: m_item1 = item; break;
+		case 2: m_item2 = item; break;
+		case 3: m_item3 = item; break;
+		case 4: m_item4 = item; break;
+		case 5: m_item5 = item; break;
+		case 6: m_item6 = item; break;
+		}
+	}
+
+	constexpr void setItemSoldState(int index, bool state) {
 
 		switch (index) {
 
@@ -118,8 +117,8 @@ private:
 };
 
 void initiateShopPhase(ShopItems& items, Player& player);
-void displayShop(ShopItems& items, Player& player);
-int calculatePrice(Item::Type item, Item::Rarity rarity, Item::Attribute attribute, bool isSell);
-const Item::Type& getRandomItem();
-const Item::Rarity& getRandomRarity();
-const Item::Attribute& getRandomAttribute();
+void displayShop(const ShopItems& items, Player& player);
+constexpr int calculatePrice(Item::Type item, Item::Rarity rarity, Item::Attribute attribute, bool isSell);
+Item::Type getRandomItem();
+Item::Rarity getRandomRarity(int floor);
+Item::Attribute getRandomAttribute();

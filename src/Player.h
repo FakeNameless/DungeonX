@@ -1,88 +1,165 @@
 #pragma once
 
 #include "Item.h"
+#include "Random.h"
+#include "Stats.h"
 #include "Shop.h"
+
+enum class ActionResult;
+
+class Monster;
 
 class Player {
 
 public:
+	
+	enum class StatusEffect {
 
-	Player(int currentHealth, int maxHealth, int defense, int damage,
-		   int hitChance, int critChance, int gold, Item equippedWeapon1, Item equippedWeapon2);
+		ns,
+		defenseBoosted,
+		damageBoosted,
+	};
 
-	int getCurrentHealth() const { return m_currentHealth; }
-	int getMaxHealth() const	 { return m_maxHealth; }
-	int getDefense() const		 { return m_defense; }
-	int getDamage() const		 { return m_damage; }
-	int getHitChance() const	 { return m_hitChance; }
-	int getCritChance() const	 { return m_critChance; }
-	int getGold() const			 { return m_gold; }
+	Player(Stats stats, int exp, int currentMana, int maxMana, int gold,
+		Item equippedWeapon1, Item equippedWeapon2);
 
-	void setCurrentHealth(int health)  { m_currentHealth = health; }
-	void setMaxHealth(int health)	   { m_maxHealth = health; }
-	void setDefense(int defense)	   { m_defense = defense; }
-	void setDamage(int damage)		   { m_damage = damage; }
-	void setHitChance(int hitChance)   { m_hitChance = hitChance; }
-	void setCritChance(int critChance) { m_critChance = critChance; }
-	void setGold(int gold)			   { m_gold = gold; }
+	constexpr const Stats& getStats() const		 { return m_stats; }
+	constexpr int exp() const						 { return m_exp; }
+	constexpr int nextLevelUp() const				 { return m_nextLevelUp; }
+	constexpr int level() const					 { return m_stats.level; }
+	constexpr int currentHealth() const			 { return m_stats.currentHealth; }
+	constexpr int maxHealth() const				 { return m_stats.maxHealth; }
+	constexpr int defense() const					 { return m_stats.defense; }
+	constexpr int damage() const					 { return m_stats.damage; }
+	constexpr int hitChance() const				 { return m_stats.hitChance; }
+	constexpr int critChance() const				 { return m_stats.critChance; }
+	constexpr int currentMana() const			 { return m_currentMana; }
+	constexpr int maxMana() const				 { return m_maxMana; }
+	constexpr int gold() const					 { return m_gold; }
+	constexpr double defenseBoost() const			 { return m_defenseBoost; }
+	constexpr double damageBoost() const			 { return m_damageBoost; }
+	constexpr int turnsLeftForDefenseBoost() const { return m_turnsLeftForDefenseBoost; }
+	constexpr int turnsLeftForDamageBoost() const	 { return m_turnsLeftForDamageBoost; }
 
-	Item::Type getEquippedWeaponType(int index) const {
+
+	constexpr void setStats(const Stats& stats)		    { m_stats = stats; }
+	constexpr void setExp(int exp)						{ m_exp = exp; }
+	constexpr void setNextLevelUp(int nextLevelUp)	    { m_nextLevelUp = nextLevelUp; }
+	constexpr void setLevel(int level)				    { m_stats.level = level; }
+	constexpr void setCurrentHealth(int currentHealth)    { m_stats.currentHealth = currentHealth; }
+	constexpr void setMaxHealth(int maxHealth)		    { m_stats.maxHealth = maxHealth; }
+	constexpr void setDefense(int defense)			    { m_stats.defense = defense; }
+	constexpr void setDamage(int damage)				    { m_stats.damage = damage; }
+	constexpr void setHitChance(int hitChance)		    { m_stats.hitChance = hitChance; }
+	constexpr void setCritChance(int critChance)		    { m_stats.critChance = critChance; }
+	constexpr void setCurrentMana(int currentMana)	    { m_currentMana = currentMana; }
+	constexpr void setMaxMana(int maxMana)			    { m_maxMana = maxMana; }
+	constexpr void setGold(int gold)				        { m_gold = gold; }
+	constexpr void setDefenseBoost(double defenseBoost)   { m_defenseBoost = defenseBoost; }
+	constexpr void setDamageBoost(double damageBoost)	    { m_damageBoost = damageBoost; }
+	constexpr void setTurnsLeftForDefenseBoost(int turns) { m_turnsLeftForDefenseBoost = turns; }
+	constexpr void setTurnsLeftForDamageBoost(int turns)  { m_turnsLeftForDamageBoost = turns; }
+
+	constexpr const Item& equippedWeapon(int index) const {
 
 		switch (index) {
 
-		case 1: return m_equippedWeapon1.type;
-		case 2: return m_equippedWeapon2.type;
+		case 1:  return m_equippedWeapon1;
+		case 2:  return m_equippedWeapon2;
+		default: return m_equippedWeapon1;
+		}
+	}
+
+	constexpr Item::Type equippedWeaponType(int index) const {
+
+		switch (index) {
+
+		case 1:  return m_equippedWeapon1.type;
+		case 2:  return m_equippedWeapon2.type;
 		default: return m_equippedWeapon1.type;
 		}
 	}
 
-	Item::Rarity getEquippedWeaponRarity(int index) const {
+	constexpr Item::Rarity equippedWeaponRarity(int index) const {
 
 		switch (index) {
 
-		case 1: return m_equippedWeapon1.rarity;
-		case 2: return m_equippedWeapon2.rarity;
+		case 1:  return m_equippedWeapon1.rarity;
+		case 2:  return m_equippedWeapon2.rarity;
 		default: return m_equippedWeapon1.rarity;
 		}
 	}
 
-	Item::Attribute getEquippedWeaponAttribute(int index) const {
+	constexpr Item::Attribute equippedWeaponAttribute(int index) const {
 
 		switch (index) {
 
-		case 1: return m_equippedWeapon1.attribute;
-		case 2: return m_equippedWeapon2.attribute;
+		case 1:  return m_equippedWeapon1.attribute;
+		case 2:  return m_equippedWeapon2.attribute;
 		default: return m_equippedWeapon1.attribute;
 		}
 	}
 
-	Item::Type getPotionType(int index) const {
+	constexpr const Item& potion(int index) const {
 
 		switch (index) {
 
-		case 1: return m_potion1.type;
-		case 2: return m_potion2.type;
-		case 3: return m_potion3.type;
-		case 4: return m_potion4.type;
-		case 5: return m_potion5.type;
+		case 1:  return m_potion1;
+		case 2:  return m_potion2;
+		case 3:  return m_potion3;
+		case 4:  return m_potion4;
+		case 5:  return m_potion5;
+		default: return m_potion1;
+		}
+	}
+
+	constexpr Item::Type potionType(int index) const {
+
+		switch (index) {
+
+		case 1:  return m_potion1.type;
+		case 2:  return m_potion2.type;
+		case 3:  return m_potion3.type;
+		case 4:  return m_potion4.type;
+		case 5:  return m_potion5.type;
 		default: return m_potion1.type;
 		}
 	}
 
-	Item::Rarity getPotionRarity(int index) const {
+	constexpr Item::Rarity potionRarity(int index) const {
 
 		switch (index) {
 
-		case 1: return m_potion1.rarity;
-		case 2: return m_potion2.rarity;
-		case 3: return m_potion3.rarity;
-		case 4: return m_potion4.rarity;
-		case 5: return m_potion5.rarity;
+		case 1:  return m_potion1.rarity;
+		case 2:  return m_potion2.rarity;
+		case 3:  return m_potion3.rarity;
+		case 4:  return m_potion4.rarity;
+		case 5:  return m_potion5.rarity;
 		default: return m_potion1.rarity;
 		}
 	}
 
-	Item::Type getInventoryItemType(int index) const {
+	constexpr const Item& inventoryItem(int index) const {
+
+		switch (index) {
+
+		case 1:   return m_inventoryItem1;
+		case 2:   return m_inventoryItem2;
+		case 3:   return m_inventoryItem3;
+		case 4:   return m_inventoryItem4;
+		case 5:   return m_inventoryItem5;
+		case 6:   return m_inventoryItem6;
+		case 7:   return m_inventoryItem7;
+		case 8:   return m_inventoryItem8;
+		case 9:   return m_inventoryItem9;
+		case 10:  return m_inventoryItem10;
+		case 11:  return m_inventoryItem11;
+		case 12:  return m_inventoryItem12;
+		default:  return m_inventoryItem1;
+		}
+	}
+
+	constexpr Item::Type inventoryItemType(int index) const {
 
 		switch (index) {
 
@@ -102,7 +179,7 @@ public:
 		}
 	}
 
-	Item::Rarity getInventoryItemRarity(int index) const {
+	constexpr Item::Rarity inventoryItemRarity(int index) const {
 
 		switch (index) {
 
@@ -122,7 +199,7 @@ public:
 		}
 	}
 
-	Item::Attribute getInventoryItemAttribute(int index) const {
+	constexpr Item::Attribute inventoryItemAttribute(int index) const {
 
 		switch (index) {
 
@@ -142,7 +219,7 @@ public:
 		}
 	}
 
-	void setEquippedWeapon(int index, const Item& weapon) {
+	constexpr void setEquippedWeapon(int index, const Item& weapon) {
 
 		switch (index) {
 
@@ -151,7 +228,7 @@ public:
 		}
 	}
 
-	void setEquippedWeaponType(int index, Item::Type type) {
+	constexpr void setEquippedWeaponType(int index, Item::Type type) {
 
 		switch (index) {
 
@@ -160,7 +237,7 @@ public:
 		}
 	}
 
-	void setEquippedWeaponRarity(int index, Item::Rarity rarity) {
+	constexpr void setEquippedWeaponRarity(int index, Item::Rarity rarity) {
 
 		switch (index) {
 
@@ -169,7 +246,7 @@ public:
 		}
 	}
 
-	void setEquippedWeaponAttribute(int index, Item::Attribute attribute) {
+	constexpr void setEquippedWeaponAttribute(int index, Item::Attribute attribute) {
 
 		switch (index) {
 
@@ -178,7 +255,7 @@ public:
 		}
 	}
 
-	void setPotion(int index, const Item& potion) {
+	constexpr void setPotion(int index, const Item& potion) {
 
 		switch (index) {
 
@@ -190,7 +267,7 @@ public:
 		}
 	}
 
-	void setPotionType(int index, Item::Type type) {
+	constexpr void setPotionType(int index, Item::Type type) {
 
 		switch (index) {
 
@@ -202,7 +279,7 @@ public:
 		}
 	}
 
-	void setPotionRarity(int index, Item::Rarity rarity) {
+	constexpr void setPotionRarity(int index, Item::Rarity rarity) {
 
 		switch (index) {
 
@@ -214,7 +291,7 @@ public:
 		}
 	}
 
-	void setInventoryItem(int index, const Item& item) {
+	constexpr void setInventoryItem(int index, const Item& item) {
 
 		switch (index) {
 
@@ -233,7 +310,7 @@ public:
 		}
 	}
 
-	void setInventoryItemType(int index, Item::Type type) {
+	constexpr void setInventoryItemType(int index, Item::Type type) {
 
 		switch (index) {
 
@@ -252,7 +329,7 @@ public:
 		}
 	}
 
-	void setInventoryItemRarity(int index, Item::Rarity rarity) {
+	constexpr void setInventoryItemRarity(int index, Item::Rarity rarity) {
 
 		switch (index) {
 
@@ -271,7 +348,7 @@ public:
 		}
 	}
 
-	void setInventoryItemAttribute(int index, Item::Attribute attribute) {
+	constexpr void setInventoryItemAttribute(int index, Item::Attribute attribute) {
 
 		switch (index) {
 
@@ -292,14 +369,23 @@ public:
 
 	void displayInventory(bool isSellView) const;
 
+	bool levelUp();
+
+	bool isHit(int hitChance) const;
+	bool isCrit(int critChance) const;
+	int calculateDamage(Monster& monster, int index, int& attributeCooldown);
+	void calculateAttribute(Monster& monster, int damage, int index, int& attributeCooldown);
+
+	void attack(Monster& monster, int index, int& attributeCooldown);
+	ActionResult usePotion(int index);
+
 private:
 
-	int m_currentHealth{ 100 };
-	int m_maxHealth{ 100 };
-	int m_defense{ 0 };
-	int m_damage{ 3 };
-	int m_hitChance{ 70 };
-	int m_critChance{ 20 };
+	Stats m_stats{};
+	int m_exp{ 0 };
+	int m_nextLevelUp{ 20 };
+	int m_currentMana{ 100 };
+	int m_maxMana{ 100 };
 	int m_gold{ 12 };
 
 	Item m_equippedWeapon1{Item::Type::sword, Item::Rarity::common, Item::Attribute::na};
@@ -323,4 +409,9 @@ private:
 	Item m_inventoryItem10{};
 	Item m_inventoryItem11{};
 	Item m_inventoryItem12{};
+
+	double m_defenseBoost{ 1.0 };
+	double m_damageBoost{ 1.0 };
+	int m_turnsLeftForDefenseBoost{ 0 };
+	int m_turnsLeftForDamageBoost{ 0 };
 };

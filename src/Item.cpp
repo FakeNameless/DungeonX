@@ -8,31 +8,42 @@ namespace {
 
     constexpr std::string_view getTypeString(Item::Type type) {
 
+        using enum Item::Type;
+
         switch (type) {
 
-        case Item::Type::sword:         return "Sword";
-        case Item::Type::shield:        return "Shield";
-        case Item::Type::spear:         return "Spear";
-        case Item::Type::torch:         return "Torch";
-        case Item::Type::healthPotion:  return "Health Potion";
-        case Item::Type::defensePotion: return "Defense Potion";
-        case Item::Type::damagePotion:  return "Damage Potion";
-        case Item::Type::manaPotion:	return "Mana Potion";
-        default:                        return "";
+        case sword:         return "Sword";
+        case shield:        return "Shield";
+        case spear:         return "Spear";
+        case torch:         return "Torch";
+        case healthPotion:  return "Health Potion";
+        case manaPotion:	return "Mana Potion";
+        case defensePotion: return "Defense Potion";
+        case damagePotion:  return "Damage Potion";
+        case slimeBall:     return "Slime Ball";
+        case bone:          return "Bone";
+        case orcTooth:      return "Orc Tooth";
+        case ogreSkin:      return "Ogre Skin";
+        case cyclopsEye:    return "Cyclops Eye";
+        case dragonScale:   return "Dragon Scale";
+        case dragonWing:    return "Dragon Wing";
+        default:            return "";
         }
     }
 
     constexpr std::string_view getRarityString(Item::Rarity rarity) {
 
+        using enum Item::Rarity;
+
         switch (rarity) {
 
-        case Item::Rarity::poor:      return "Poor";
-        case Item::Rarity::common:    return "Common";
-        case Item::Rarity::uncommon:  return "Uncommon";
-        case Item::Rarity::rare:      return "Rare";
-        case Item::Rarity::epic:      return "Epic";
-        case Item::Rarity::legendary: return "Legendary";
-        default:                      return "";
+        case poor:      return "Poor";
+        case common:    return "Common";
+        case uncommon:  return "Uncommon";
+        case rare:      return "Rare";
+        case epic:      return "Epic";
+        case legendary: return "Legendary";
+        default:        return "";
         }
     }
 

@@ -6,20 +6,27 @@ struct Item {
 
     enum class Type {
 
-        nt,
+        nt, // short for "no type"
         sword,
         shield,
         spear,
         torch,
         healthPotion,
+        manaPotion,
         defensePotion,
         damagePotion,
-        manaPotion
+        slimeBall,
+        bone,
+        orcTooth,
+        ogreSkin,
+        cyclopsEye,
+        dragonScale,
+        dragonWing,
     };
 
     enum class Rarity {
 
-        nr,
+        nr, // short for "no rarity"
         poor,
         common,
         uncommon,
@@ -30,7 +37,7 @@ struct Item {
 
     enum class Attribute {
 
-        na,
+        na, // short for "no attribute"
         doubleHit,
         neverMiss,
         alwaysCrit,
@@ -46,13 +53,13 @@ struct Item {
         sell,
         shop,
     };
+
     Type type{ Type::nt };
     Rarity rarity{ Rarity::common };
     Attribute attribute{ Attribute::na };
     bool isSold{ false };
 };
 
-// String conversion helpers
 namespace {
 
     constexpr std::string_view getTypeString(Item::Type type);
@@ -61,6 +68,7 @@ namespace {
 }
 
 void printGridBorder(int columns, int cellWidth, int leftPadding = 0);
+
 void printItemCell(const Item& item, int cellWidth, Item::DisplayMode mode = Item::DisplayMode::inventory);
 
 void printItemRow(const Item& col1, const Item& col2,

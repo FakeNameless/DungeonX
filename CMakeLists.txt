@@ -25,6 +25,6 @@ if(ENABLE_ASAN)
     endif()
 endif()
 
-add_executable(TerminalGame src/main.cpp "src/Random.h" "src/Tutorial.cpp" "src/Tutorial.h" "src/Shop.cpp" "src/Shop.h" "src/Player.cpp" "src/Player.h" "src/InputValidation.h" "src/InputValidation.cpp" "src/Item.cpp" "src/Item.h" "src/Dungeon.cpp" "src/Dungeon.h"  "src/Stats.h" )
+add_executable(TerminalGame "src/main.cpp" "src/Random.h" "src/Tutorial.cpp" "src/Tutorial.h" "src/Shop.cpp" "src/Shop.h" "src/Player.cpp" "src/Player.h" "src/InputValidation.h" "src/InputValidation.cpp" "src/Item.cpp" "src/Item.h" "src/Dungeon.cpp" "src/Dungeon.h"  "src/Stats.h" )
 
 target_precompile_headers(TerminalGame PRIVATE src/pch.h)

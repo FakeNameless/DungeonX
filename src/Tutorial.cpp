@@ -4,30 +4,32 @@
 #include "Item.h"
 #include "Player.h"
 #include "Shop.h"
+#include "Stats.h"
+#include <algorithm>
+#include <cctype>
+#include <string>
 
 bool askToStartTutorial() {
 
 	std::cout << "Hello! Welcome to TerminalGame!\n";
 
 	while (true) {
-		std::cout << "Before you start, would you like to go through the tutorial? (y, n): ";
-		char start{};
+
+		std::cout << "Before you start, would you like to go through the tutorial? (yes, no): ";
+		std::string start{};
 		std::cin >> start;
+
+		std::transform(start.begin(), start.end(), start.begin(),
+			[](unsigned char c) { return std::tolower(c); });
 
 		InputValidation::ignoreLine();
 
-		switch (start) {
-
-		case 'y':
-		case 'Y':
+		if (start == "yes")
 			return true;
-		case 'n':
-		case 'N':
+		else if (start == "no")
 			return false;
-		default:
-			std::cout << "Invalid input. Please enter 'y' or 'n'.\n";
-		}
 
+		std::cout << "Invalid input. Please enter yes or no.\n";
 	}
 }
 
@@ -50,8 +52,12 @@ void startTutorial() {
 		{ Item::Type::healthPotion, Item::Rarity::epic, Item::Attribute::na },
 		{ Item::Type::damagePotion, Item::Rarity::legendary, Item::Attribute::na }
 		};
-		Player tutorialPlayer(100, 100, 0, 3, 70, 20, 12, Item{ Item::Type::sword, Item::Rarity::common, Item::Attribute::na },
-			Item{ Item::Type::shield, Item::Rarity::common, Item::Attribute::na }); // currentHealth, maxHealth, defense, damage, hitChance, critChance, gold, equippedWeapon1,equippedWeapon2
+
+		Player tutorialPlayer(Stats{ 1, 100, 100, 0, 3, 70, 20 }, 0, 100 ,100, 12,
+			Item{ Item::Type::sword, Item::Rarity::common, Item::Attribute::na },
+			Item{ Item::Type::shield, Item::Rarity::common, Item::Attribute::na });
+		// Stats: level, currentHealth, maxHealth, defense, damage, hitChance, critChance
+		// Player: exp, nextLevelUp, currentMana, maxMana, gold, equippedWeapon1,equippedWeapon2
 
 		displayShop(tutorialShopItems, tutorialPlayer);
 
