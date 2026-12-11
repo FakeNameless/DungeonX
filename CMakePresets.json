@@ -27,14 +27,32 @@
         "value": "x64",
         "strategy": "external"
       },
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_ASAN": "OFF"
+      }
+    },
+    {
+      "name": "x64-asan",
+      "displayName": "x64 Debug + ASan",
+      "description": "Target Windows (64-bit) with the Visual Studio development environment. (Debug + ASan)",
+      "inherits": "x64-debug",
+      "cacheVariables": {
+        "ENABLE_ASAN": "ON"
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_stack_use_after_return=1"
+      }
     },
     {
       "name": "x64-release",
       "displayName": "x64 Release",
       "description": "Target Windows (64-bit) with the Visual Studio development environment. (RelWithDebInfo)",
       "inherits": "x64-debug",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ENABLE_ASAN": "OFF"
+      }
     },
     {
       "name": "x86-debug",
@@ -45,14 +63,32 @@
         "value": "x86",
         "strategy": "external"
       },
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ENABLE_ASAN": "OFF"
+      }
+    },
+    {
+      "name": "x86-asan",
+      "displayName": "x86 Debug + ASan",
+      "description": "Target Windows (32-bit) with the Visual Studio development environment. (Debug + ASan)",
+      "inherits": "x86-debug",
+      "cacheVariables": {
+        "ENABLE_ASAN": "ON"
+      },
+      "environment": {
+        "ASAN_OPTIONS": "detect_stack_use_after_return=1"
+      }
     },
     {
       "name": "x86-release",
       "displayName": "x86 Release",
       "description": "Target Windows (32-bit) with the Visual Studio development environment. (RelWithDebInfo)",
       "inherits": "x86-debug",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ENABLE_ASAN": "OFF"
+      }
     }
   ]
 }
