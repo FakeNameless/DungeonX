@@ -29,7 +29,7 @@ int main() {
 
 	for (int i{ 1 }; i <= 10; ++i) {
 
-		//initiateShopPhase(ShopItems, player);
+		initiateShopPhase(ShopItems, player);
 		
 		if (startDungeon(dungeon, player))
 			continue;
