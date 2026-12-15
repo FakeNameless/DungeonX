@@ -9,7 +9,8 @@
 
 int main() {
 
-	//startTutorial();
+	startTutorial();
+
 	Monster monster{ Monster::slime, Stats{ 1, 20, 20, 0, 2, 60, 10 }, Monster::StatusEffect::ns };
 	Dungeon dungeon{ monster, 1, 2 };
 	ShopItems ShopItems{
