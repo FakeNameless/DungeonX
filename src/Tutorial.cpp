@@ -9,9 +9,9 @@
 #include <cctype>
 #include <string>
 
-bool askToStartTutorial() {
+static bool askToStartTutorial() {
 
-	std::cout << "Hello! Welcome to TerminalGame!\n";
+	std::cout << "Hello! Welcome to DungeonX!\n";
 
 	while (true) {
 
