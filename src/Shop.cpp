@@ -613,7 +613,11 @@ namespace {
 		}
 	}
 
+	// path for replacing a weapon with another one from the player's inventory
 	void replaceWeapon(int movedIn, int movedOut, Player& player) {
+
+		// movedIn is the inventory item
+		// movedOut is the weapon
 
 		using enum Item::Type;
 
@@ -676,7 +680,11 @@ namespace {
 		std::cout << "Something went very wrong. There shouldn't have been any way to reach this else block in replaceWeapon\n";
 	}
 
+	// path for replacing a potion with another one from the player's inventory
 	void replacePotion(int movedIn, int movedOut, Player& player) {
+
+		// movedIn is the inventory item
+		// movedOut is the potion
 
 		using enum Item::Type;
 

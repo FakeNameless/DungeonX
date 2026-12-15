@@ -3,6 +3,7 @@
 #include <iostream>
 #include <limits>
 
+// courtesy of learncpp.com. Removes extraneous characters including whitespace
 namespace InputValidation {
 
 	void ignoreLine() {

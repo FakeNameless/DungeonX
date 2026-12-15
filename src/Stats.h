@@ -1,5 +1,6 @@
 #pragma once
 
+// level, currentHealth, maxHealth, defense, damage, hitChance, critChance
 struct Stats {
 
 	int level{ 1 };

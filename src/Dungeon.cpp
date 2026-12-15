@@ -154,11 +154,12 @@ namespace {
 		}
 	}
 
-	void printHealthBar(const Dungeon& dungeon, int healthBarLeft) {
+	void displayHealthBar(const Dungeon& dungeon, int healthBarLeft) {
 
 		constexpr int healthBarWidth{ 50 };
 		const int healthBarGone{ healthBarWidth - healthBarLeft };
 
+		// used for loops instead of std::setw for performance
 		for (int i{ healthBarWidth }; i > 0; --i)
 			std::cout << ' ';
 
@@ -174,11 +175,12 @@ namespace {
 		std::cout << getTypeString(dungeon.currentMonster().type()) << '\n';
 	}
 
-	void printHealthBar(int healthBarLeft) {
+	void displayHealthBar(int healthBarLeft) {
 
 		constexpr int healthBarWidth{ 50 };
 		const int healthBarGone{ healthBarWidth - healthBarLeft };
 
+		// used for loops instead of std::setw for performance
 		for (int i{ healthBarWidth }; i > 0; --i)
 			std::cout << ' ';
 
@@ -206,6 +208,7 @@ namespace {
 			std::cout << "Select a weapon (1/2) (0 to cancel): ";
 			std::cin >> index;
 
+			// should probably make this a function in InputValidation.h/cpp
 			if (!std::cin || !(index >= 0 && index <= 2)) {
 
 				std::cout << "Invalid input. Please enter a number between 0 and 2.\n";
@@ -302,9 +305,8 @@ namespace {
 		return 5;
 	}
 
-	// configures the monsters based on the floor
-	void setCurrentMonster(Dungeon& dungeon, int floor) {
-
+	void configureMonster(Dungeon& dungeon, int floor) {
+		
 		using enum Monster::Type;
 		int randomNumber{ Random::get(1, 100) };
 
@@ -380,6 +382,8 @@ namespace {
 		case dragon:   gold = Random::get(40, 60); break;
 		}
 
+		// it ignores level 1 monsters and subtracts 1 so that
+		// they don't give a 10% boost and mess up the gold drop
 		if (monster.level() == 1)
 			return gold;
 		else
@@ -403,6 +407,8 @@ namespace {
 		case dragon:   exp = Random::get(100, 200); break;
 		}
 
+		// it ignores level 1 monsters and subtracts 1 so that
+		// they don't give a 10% boost and mess up the exp drops
 		if (monster.level() == 1)
 			return exp;
 		else
@@ -462,8 +468,11 @@ namespace {
 		using enum Monster::Type;
 		using enum Item::Rarity;
 
+		// it ignores level 1 monsters and subtracts 1 so that
+		// they don't give a 10% boost and mess up the probabilities
 		if (monster.level() > 1)
-			randomNumber = static_cast<int>(std::lround(randomNumber * (monster.level() - 1) / 10.0));
+			randomNumber = static_cast<int>(std::lround
+			(randomNumber * (monster.level() - 1) / 10.0));
 
 		switch (monster.type()) {
 
@@ -531,6 +540,7 @@ namespace {
 		}
 	}
 
+	// here so that more can be added if needed
 	void setUpDungeon(Dungeon& dungeon) {
 
 		setNumberOfMonsters(dungeon, dungeon.floor());
@@ -742,6 +752,7 @@ namespace {
 			return cancelled;
 
 		calculateAttributeEffect(monster.status(), monster, player, attributeCooldown);
+
 		if (monster.currentHealth() <= 0) {
 
 			std::cout << "You defeated the " << getTypeString(monster.type()) << "!\n";
@@ -832,7 +843,11 @@ namespace {
 		}
 	}
 
+	// path for replacing a weapon with another one from the player's inventory
 	ActionResult replaceWeapon(int movedIn, int movedOut, Monster& monster, Player& player) {
+
+		// movedIn is the inventory item
+		// movedOut is the weapon
 
 		using enum ActionResult;
 		using enum Item::Type;
@@ -926,7 +941,11 @@ namespace {
 	return na;
 	}
 
+	// path for replacing a potion with another one from the player's inventory
 	ActionResult replacePotion(int movedIn, int movedOut, Monster& monster, Player& player) {
+
+		// movedIn is the inventory item
+		// movedOut is the potion
 
 		using enum ActionResult;
 		using enum Item::Type;
@@ -1105,10 +1124,10 @@ namespace {
 
 		while (currentMonster.currentHealth() > 0 || result == cancelled || result == na) {
 
-			printHealthBar(dungeon, getHealthBarValue(currentMonster.currentHealth(),
+			displayHealthBar(dungeon, getHealthBarValue(currentMonster.currentHealth(),
 				currentMonster.maxHealth()));
 			std::cout << '\n' << '\n' << '\n';
-			printHealthBar(getHealthBarValue(player.currentHealth(), player.maxHealth()));
+			displayHealthBar(getHealthBarValue(player.currentHealth(), player.maxHealth()));
 			std::cout << '\n';
 
 			std::cout << "(attack, potion, inv): ";
@@ -1147,7 +1166,7 @@ namespace {
 
 		for (int i{ dungeon.numberOfMonsters() }; i > 0; --i) {
 
-			setCurrentMonster(dungeon, dungeon.floor());
+			configureMonster(dungeon, dungeon.floor());
 			std::cout << "A " << getTypeString(dungeon.currentMonster().type()) << " appeared!\n";
 			if (!processFight(dungeon, player))
 				return false;

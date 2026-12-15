@@ -67,6 +67,7 @@ namespace {
 }
 
 void printGridBorder(int columns, int cellWidth, int leftPadding) {
+
     std::cout << std::string(leftPadding, ' ');
 
     std::string segment{ "+" + std::string(cellWidth, '-') };

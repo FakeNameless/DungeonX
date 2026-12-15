@@ -220,6 +220,7 @@ int Player::calculateDamage(Monster& monster, int index, int& attributeCooldown)
         hitChance = torchHitChance;
         critChance = torchCritChance;
         break;
+    // the player is hitting the enemy with their fists, hence:
     default:
         damage = this->damage();
         hitChance = this->hitChance();
